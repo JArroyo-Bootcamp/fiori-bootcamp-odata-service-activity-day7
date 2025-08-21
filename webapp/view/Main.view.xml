@@ -1,0 +1,32 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="odata.controller.Main">
+    <Page id="page" title="{i18n>title}">
+    <content>
+        <Table id="table0" items="{path: '/Products', sorter: { path: 'ProductName'}, filters: [{ path: 'Discontinued', operator: 'EQ', value1: false}]}">
+            <items>
+                <ColumnListItem type="Active" id="item0">
+                    <cells>
+                    <ObjectIdentifier id ="productID" title="{ProductName}" text="{i18n>ProductID} {ProductID}"/>
+                    <ObjectIdentifier id ="supplierID" text="{SupplierID}"/>
+                    <ObjectIdentifier id ="priceID" title="{UnitPrice}" text="{QuantityPerUnit}"/>
+                   </cells>           
+                </ColumnListItem>
+            </items>
+            <columns>
+                <Column id="column0">
+                    <header>
+                        <Label text="{i18n>productColumn}" id="label0"/>
+                    </header>
+                </Column>
+                <Column id="column1">
+                    <header>
+                        <Label text="{i18n>supplierColumn}" id="label1"/>
+                    </header>
+                </Column>
+                <Column id="column2">
+                    <header>
+                        <Label text="{i18n>priceColumn}" id="label2"/>
+                    </header>
+                </Column></columns></Table>
+    </content>
+    </Page>
+</mvc:View>
